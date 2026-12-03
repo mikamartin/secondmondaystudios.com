@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SecondMonday Studios · software & quality engineering</title>
-<meta name="description" content="SecondMonday Studios is the independent software practice of Mika Martin: QA engineering, test automation, and small useful apps. Burnaby, BC.">
+<title>SecondMonday Studios · apps &amp; QA engineering</title>
+<meta name="description" content="SecondMonday Studios builds small, privacy-respecting apps, and takes on contract mobile app development and QA testing audits. Based in Canada.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -19,36 +19,54 @@
   /* ---------- sections ---------- */
   section{margin-bottom:3.2rem}
   .eyebrow{
-    font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em;
-    text-transform:uppercase;color:var(--ink-soft);
+    font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:500;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink);
     display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;
   }
   .eyebrow::after{content:"";height:1px;background:var(--line);flex:1}
   .links{margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;font-size:.95rem}
   .links a{font-family:"IBM Plex Mono",monospace;font-size:.85rem}
 
-  /* ---------- app card ---------- */
-  .app{
-    background:#fff;border:1px solid var(--line);border-radius:8px;
-    padding:1.4rem 1.5rem;margin-top:.4rem;
-    transition:border-color .18s ease,box-shadow .18s ease;
+  /* ---------- work with us: plank service cards ---------- */
+  .services-grid{display:grid;gap:1rem}
+  .service{
+    background:#fff;border:1.5px solid var(--pass);border-radius:14px;
+    padding:1.3rem 1.5rem;box-shadow:5px 5px 0 var(--pass-soft);
+    transition:transform .15s ease,box-shadow .15s ease;
   }
-  .app:has(.app-link:hover),.app:has(.app-link:focus-visible){
-    border-color:var(--pass);box-shadow:0 4px 16px rgba(0,0,0,.07);
+  .service:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--pass-soft)}
+  .service h3{font-size:1.05rem;font-weight:700;margin-bottom:.35rem}
+  .service p{color:var(--ink-soft);font-size:.93rem}
+  .service p+p{margin-top:.5rem}
+
+  /* ---------- apps: vertical stack, featured first ---------- */
+  .app-list{display:flex;flex-direction:column;gap:1.1rem}
+  .app-card{
+    background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:1.1rem 1.2rem;transition:border-color .18s ease,box-shadow .18s ease;
+  }
+  .app-card:has(.app-link:hover),.app-card:has(.app-link:focus-visible){
+    border-color:var(--pass);box-shadow:0 6px 16px rgba(0,0,0,.07);
+  }
+  .app-card.featured{padding:1.5rem 1.6rem 1.4rem;position:relative;overflow:hidden}
+  .app-card.featured::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pass)}
+  .featured-tag{
+    display:inline-flex;align-items:center;gap:.4rem;font-family:"IBM Plex Mono",monospace;
+    font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--pass);color:#fff;border-radius:999px;padding:.22rem .65rem;margin-bottom:.9rem;
   }
   .app-link{display:block;color:inherit;text-decoration:none}
   .app-link:hover,.app-link:focus-visible{color:inherit}
-  .app h3{font-size:1.25rem;font-weight:700;letter-spacing:-0.01em;margin:0}
-  .app h3 .arrow{display:inline-block;margin-left:.3rem;color:var(--ink-soft);transition:transform .18s ease,color .18s ease}
+  .app-head{display:flex;align-items:flex-start;gap:.9rem}
+  .app-icon{width:48px;height:48px;flex-shrink:0;margin-top:.1rem;border-radius:10px}
+  .app-card h3{font-size:1.2rem;font-weight:700;letter-spacing:-0.01em;margin:0}
+  .app-card h3 .arrow{display:inline-block;margin-left:.3rem;color:var(--ink-soft);transition:transform .18s ease,color .18s ease}
   .app-link:hover h3,.app-link:focus-visible h3{color:var(--pass)}
   .app-link:hover h3 .arrow,.app-link:focus-visible h3 .arrow{transform:translateX(4px);color:var(--pass)}
-  .app .tagline{color:var(--ink-soft);margin-top:.15rem}
-  .app .body{margin-top:.8rem}
-  .app .meta-row{margin-top:1rem}
-  .app .tag{background:var(--paper)}
-  .app .cta{margin-top:1rem;font-size:.95rem}
-  .app-head{display:flex;align-items:flex-start;gap:.85rem}
-  .app-icon{width:44px;height:44px;flex-shrink:0;margin-top:.1rem}
+  .app-card .tagline{color:var(--ink-soft);margin-top:.15rem}
+  .app-card .body{margin-top:.8rem}
+  .app-card .meta-row{margin-top:1rem}
+  .app-card .tag{background:var(--paper)}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
@@ -61,63 +79,76 @@
 
   <header>
     <h1 class="wordmark">Second<span class="mark">M</span>onday Studios</h1>
-    <p class="strapline">software &amp; quality engineering · <em>quality by design</em></p>
+    <p class="strapline">apps &amp; qa engineering · <em>privacy by design</em></p>
   </header>
 
   <section id="about">
     <h2 class="eyebrow">About</h2>
-    <p>SecondMonday Studios is the independent software practice of <strong>Mika Martin</strong>, a QA engineer with 5+ years owning quality end to end: planning coverage, identifying risk, tracking defect trends, and building the automation that keeps it all in check.</p>
-    <p>ISTQB-certified (including AI Testing), fluent in Selenium, Cypress, and CI/CD pipelines, and an enthusiastic adopter of AI-assisted development. Based in Burnaby, British&nbsp;Columbia.</p>
-    <div class="links">
-      <a href="https://www.linkedin.com/in/mikamartin/">LinkedIn ↗</a>
-      <a href="https://github.com/mikamartin">GitHub ↗</a>
-      <a href="mailto:hello@secondmondaystudios.com">hello@secondmondaystudios.com</a>
+    <p>Your friendly Canadian devs. We build apps that mind their own business: small, useful apps that don't track you and don't sell your data. Each one solves one real problem, and does it well.</p>
+    <p>We also do contract work: mobile app builds and independent QA audits. Test strategy, automation, fixed-scope audits, or ongoing contract QA.</p>
+  </section>
+
+  <section id="work">
+    <h2 class="eyebrow">Work with us</h2>
+    <div class="services-grid">
+      <div class="service">
+        <h3>QA &amp; testing audits</h3>
+        <p>A second set of eyes before you ship. We review test strategy and coverage, build or extend your automation framework, and check your CI/CD pipeline for the gaps that let regressions through.</p>
+        <p>Fixed-scope audits for a single release, or ongoing contract QA alongside your team.</p>
+      </div>
+      <div class="service">
+        <h3>Mobile app development</h3>
+        <p>Android and cross-platform builds, from a rough idea to something on the store. Privacy-respecting defaults, no bloat.</p>
+      </div>
     </div>
   </section>
 
   <section id="apps">
     <h2 class="eyebrow">Apps</h2>
-    <div class="app">
-      <a class="app-link" href="earnit/index.html">
-        <div class="app-head">
-          <img class="app-icon" src="earnit/icon.svg" alt="">
-          <div>
-            <h3>EarnIt <span class="arrow">→</span></h3>
-            <p class="tagline">An Android app that connects wants to have-tos</p>
+    <div class="app-list">
+      <div class="app-card featured">
+        <span class="featured-tag">★ Featured</span>
+        <a class="app-link" href="hodih/index.html">
+          <div class="app-head">
+            <img class="app-icon" src="hodih/icon.svg" alt="">
+            <div>
+              <h3>How Often Does It Happen <span class="arrow">→</span></h3>
+              <p class="tagline">An Android app to check gut feelings against reality</p>
+            </div>
           </div>
-        </div>
-        <p class="body">Pick a reward you're craving, link the tasks that should fund it, log them as you go. Mandatory task gatekeepers mean no shortcuts: do the work, watch the balance grow, claim the prize guilt-free.</p>
-        <p>Your data stays on your device, with Google account backup on by default. Turn it off anytime in Settings.</p>
-      </a>
-      <div class="meta-row">
-        <a class="status" href="https://play.google.com/store/apps/details?id=com.secondmonday.earnit&hl=en">on Google Play</a>
-        <div class="tags"><span class="tag">Android</span><span class="tag">Free</span></div>
-      </div>
-    </div>
-    <div class="app">
-      <a class="app-link" href="hodih/index.html">
-        <div class="app-head">
-          <img class="app-icon" src="hodih/icon.svg" alt="">
-          <div>
-            <h3>How Often Does It Happen <span class="arrow">→</span></h3>
-            <p class="tagline">An Android app to check gut feelings against reality</p>
-          </div>
-        </div>
-        <p class="body">Open a Case on something you think happens too often or not often enough. Log it every time it happens, and let the app tell you once there's enough data: fact, or just a feeling.</p>
-        <p>Your data stays on your device, with Google account backup on by default. Turn it off anytime in Settings.</p>
+          <p class="body">Open a Case on something you think happens too often or not often enough. Log it every time it happens, and let the app tell you once there's enough data: fact, or just a feeling.</p>
+          <p>Your data stays on your device, with Google account backup on by default. Turn it off anytime in Settings.</p>
+        </a>
         <div class="meta-row">
           <span class="status status-soon">coming soon</span>
           <div class="tags"><span class="tag">Android</span></div>
         </div>
-      </a>
-      <p class="cta">Android user? <a href="mailto:hello@secondmondaystudios.com?subject=HODIH%20early%20access">Join the waitlist →</a></p>
+      </div>
+      <div class="app-card">
+        <a class="app-link" href="earnit/index.html">
+          <div class="app-head">
+            <img class="app-icon" src="earnit/icon.svg" alt="">
+            <div>
+              <h3>EarnIt <span class="arrow">→</span></h3>
+              <p class="tagline">An Android app that connects wants to have-tos</p>
+            </div>
+          </div>
+          <p class="body">Pick a reward you're craving, link the tasks that should fund it, log them as you go. Mandatory task gatekeepers mean no shortcuts: do the work, watch the balance grow, claim the prize guilt-free.</p>
+          <p>Your data stays on your device, with Google account backup on by default. Turn it off anytime in Settings.</p>
+        </a>
+        <div class="meta-row">
+          <a class="status" href="https://play.google.com/store/apps/details?id=com.secondmonday.earnit&hl=en">on Google Play</a>
+          <div class="tags"><span class="tag">Android</span><span class="tag">Free</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="work">
-    <h2 class="eyebrow">Work with me</h2>
-    <p>Available for contract and full-time QA / SDET roles: full testing cycle, test automation strategy, framework builds (Selenium, Cypress, Playwright), and CI/CD pipeline work in Azure DevOps, Jenkins, and GitHub Actions. Remote, B2B or direct.</p>
-    <p>The fastest way to reach me is <a href="mailto:hello@secondmondaystudios.com">email</a>.</p>
+  <section id="contact">
+    <h2 class="eyebrow">Contact</h2>
+    <div class="links">
+      <a href="mailto:hello@secondmondaystudios.com">hello@secondmondaystudios.com</a>
+    </div>
   </section>
 
   <footer>
